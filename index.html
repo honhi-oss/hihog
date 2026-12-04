@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BoardLearn — รวมคลิปสอนเล่นบอร์ดเกม</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/prompt@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/prompt@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-thai@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css">
+<style>
+:root{
+  --navy:#0E2A52; --navy-2:#0A1E3D; --blue:#1F6FEB; --blue-d:#1554B8;
+  --bg:#F4F6FA; --text:#13213A; --muted:#55627A; --line:#E3E8F0;
+  --head:'Prompt','IBM Plex Sans Thai',sans-serif;
+  --body:'IBM Plex Sans Thai',system-ui,sans-serif;
+  --mono:'IBM Plex Mono','IBM Plex Sans Thai',monospace;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6}
+a{color:var(--blue)} a:hover{color:var(--blue-d)}
+button{font:inherit;color:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+kbd{display:inline-block;min-width:1.7em;padding:0 .35em;border:1px solid rgba(255,255,255,.3);border-radius:5px;font-family:var(--mono);font-size:.85em;line-height:1.5;text-align:center}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 48px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
+.brand:hover{color:var(--navy)}
+.brand svg{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover svg{transform:rotate(90deg)}
+.brand b{display:block;font-family:var(--head);font-weight:700;font-size:24px;line-height:1.15}
+.brand small{display:block;font-size:13px;color:var(--muted);line-height:1.2}
+.nav{display:flex;flex-wrap:wrap;gap:0 28px}
+.nav a{color:var(--text);text-decoration:none;font-weight:500;padding:10px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--blue)}
+.nav a[aria-current="page"]{color:var(--blue);font-weight:600;border-bottom-color:var(--blue)}
+
+/* ---------- hero with cover glow ---------- */
+.hero{margin-top:24px}
+.hero-box{position:relative;isolation:isolate;border-radius:24px;padding:40px 48px 24px;color:#fff;overflow:hidden;background:var(--navy)}
+.ambient{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit}
+.amb{position:absolute;left:-12%;right:-12%;top:28%;bottom:-30%;background-size:cover;background-position:center;
+  filter:blur(72px) saturate(1.6);opacity:0;transform:scale(1.15);transition:opacity 1.1s ease}
+.amb.on{opacity:.8}
+.ambient::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,var(--navy) 0%,rgba(14,42,82,.94) 30%,rgba(14,42,82,.5) 66%,rgba(9,26,54,.78) 100%)}
+.hero-box::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--noise);opacity:.1;mix-blend-mode:overlay}
+.hero h1{margin:0;font-family:var(--head);font-weight:700;font-size:clamp(30px,4.2vw,46px);line-height:1.25}
+.hero .lead{margin:8px 0 0;font-size:19px;color:#C9D6EA}
+.finder{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-top:22px}
+.search{flex:1 1 380px;display:flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:6px 6px 6px 20px;max-width:480px;box-shadow:0 10px 30px rgba(3,12,30,.25)}
+.search:focus-within{box-shadow:0 0 0 3px #7FB0FF,0 10px 30px rgba(3,12,30,.25)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:17px;color:var(--text);padding:10px 8px}
+.search input::placeholder{color:#7A869C}
+.search kbd{border-color:#C9D2DF;color:#7A869C;margin-right:6px}
+.search button{flex:none;width:48px;height:48px;border:0;border-radius:999px;background:var(--blue);display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.search button:hover{transform:scale(1.06)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font-size:15px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{background:rgba(255,255,255,.14)}
+.chip[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--navy);font-weight:600}
+
+/* =========================================================
+   ชั้นเกม (แบบ stripe.press): กล่องโชว์สัน เกมตรงกลางหมุนโชว์ปก
+   ========================================================= */
+.shelf{margin-top:22px;--title-size:clamp(24px,3.2vw,40px)}
+.shelf-label{margin:0 0 2px;font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:#C9D6EA}
+.shelf-titles{position:relative;height:calc(var(--title-size) * 1.55);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.st{position:absolute;left:50%;top:0;white-space:nowrap;font-family:var(--head);font-weight:600;font-size:var(--title-size);line-height:1.45;color:#fff;will-change:transform,opacity}
+.st sup{margin-left:6px;font-family:var(--body);font-weight:500;font-size:12px;opacity:.7}
+
+.shelf-stage{position:relative;height:calc(var(--bh,240px) * 1.2 + 30px);perspective:1600px;perspective-origin:50% -10%;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.shelf-stage.dragging{cursor:grabbing}
+.shelf-plank{position:absolute;left:-48px;right:-48px;bottom:0;height:30px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,.08) 34%,rgba(4,12,28,.55) 35%,rgba(4,12,28,.8) 100%);
+  box-shadow:0 14px 26px rgba(0,0,0,.35)}
+.shelf-empty{position:absolute;inset:0 0 30px;display:grid;place-items:center;color:#C9D6EA;font-size:17px;text-align:center}
+
+.box{position:absolute;left:50%;bottom:30px;width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);
+  transform-style:preserve-3d;cursor:pointer;outline:none;will-change:transform}
+.box-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+.box.flipped .box-in{transform:rotateY(180deg)}
+.face{position:absolute;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face-front{inset:0;transform:translateZ(calc(var(--d) / 2));container-type:inline-size}
+.face-front .cover{height:100%;aspect-ratio:auto;border-radius:2px}
+.face-front .cover-img{object-fit:cover}
+.face-front::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,.22),transparent 38%)}
+.face-back{inset:0;transform:rotateY(180deg) translateZ(calc(var(--d) / 2));border-radius:2px}
+.face-left,.face-right{top:0;height:100%;width:var(--d);left:calc((var(--w) - var(--d)) / 2)}
+.face-left{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
+.face-right{transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
+.face-top{left:0;width:100%;height:var(--d);top:calc((var(--h) - var(--d)) / 2);transform:rotateX(90deg) translateZ(calc(var(--h) / 2));
+  background:linear-gradient(rgba(255,255,255,.22),rgba(0,0,0,.18)),linear-gradient(90deg,var(--c1),var(--c2))}
+.face-floor{left:-14%;width:128%;height:calc(var(--d) * 1.8);top:calc((var(--h) - var(--d) * 1.8) / 2);transform:rotateX(90deg) translateZ(calc(var(--h) / -2 + 1px));
+  backface-visibility:visible;-webkit-backface-visibility:visible;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.box:focus-visible .face-front{outline:3px solid #7FB0FF;outline-offset:-3px}
+
+/* spine — colours picked from each real cover */
+.spine{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;
+  padding:calc(var(--d) * .34) 0 calc(var(--d) * .3);color:var(--fg);
+  background:linear-gradient(90deg,rgba(0,0,0,.24),rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 60%,rgba(0,0,0,.3)),linear-gradient(180deg,var(--c1),var(--c2))}
+.spine::before,.spine::after{content:"";position:absolute;left:16%;right:16%;height:2px;background:currentColor;opacity:.35}
+.spine::before{top:calc(var(--d) * .16)} .spine::after{bottom:calc(var(--d) * .14)}
+.spine svg{flex:none}
+.spine-title{writing-mode:vertical-rl;font-family:var(--head);font-weight:600;font-size:max(10px,calc(var(--d) * .29));line-height:1.06;text-align:center;max-height:62%;overflow:hidden}
+
+/* centre box: buttons on hover */
+.front-actions{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:rgba(6,16,34,.42);opacity:0;pointer-events:none;transition:opacity .2s}
+.box.is-center:not(.flipped):hover .front-actions,.box.is-center:not(.flipped):focus-visible .front-actions{opacity:1;pointer-events:auto}
+.pill{display:inline-block;padding:.55em 1.05em;border-radius:999px;background:#0B1730;color:#fff;font-weight:600;
+  font-size:max(11px,calc(var(--w) * .05));line-height:1.2;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;transition:background .15s,transform .15s}
+.pill:hover{background:var(--blue);transform:translateY(-1px)}
+@container (max-width:150px){ .pill .long{display:none} }
+
+/* back of the box = details */
+.face-back{container-type:size;color:#fff;
+  background:linear-gradient(rgba(6,16,34,.55),rgba(6,16,34,.8)),linear-gradient(160deg,var(--c1),var(--c2))}
+.back-in{position:absolute;inset:0;display:flex;flex-direction:column;gap:2.4cqmin;padding:max(12px,7cqmin);opacity:0;transition:opacity .3s}
+.box.flipped .back-in{opacity:1;transition-delay:.15s}
+.back-label{font-family:var(--mono);font-size:max(10px,4.2cqmin);letter-spacing:.06em;opacity:.8}
+.back-title{font-family:var(--head);font-weight:700;font-size:max(14px,8.4cqmin);line-height:1.15}
+.back-meta{font-weight:600;font-size:max(11px,4.4cqmin);line-height:1.4;opacity:.92}
+.back-desc{flex:1 1 auto;min-height:0;margin:0;overflow:hidden;font-size:max(11px,4.3cqmin);line-height:1.55;
+  -webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.back-in .pill{flex:none;align-self:flex-start}
+@container (max-width:200px){ .back-desc,.back-label{display:none} }
+
+/* bar under the shelf */
+.shelf-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:16px;font-family:var(--mono);font-size:14px;letter-spacing:.04em}
+.bar-arrows{display:flex;gap:8px}
+.bar-arrow{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.bar-arrow:hover{background:rgba(255,255,255,.14)}
+.bar-arrow:disabled{opacity:.3;cursor:default}
+.bar-now{flex:1 1 220px;min-width:0;color:#fff;text-transform:uppercase}
+.bar-now small{display:block;color:#C9D6EA;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none}
+.bar-btn{min-height:44px;padding:0 8px;border:0;background:none;color:#fff;font:inherit;cursor:pointer}
+.bar-btn:hover{color:#9CC2FF}
+.bar-btn.primary{padding:0 18px;border-radius:999px;background:var(--blue);box-shadow:0 8px 22px rgba(31,111,235,.35)}
+.bar-btn.primary:hover{background:#2D7BF5;color:#fff}
+.bar-btn:disabled{opacity:.35;cursor:default}
+.shelf-hint{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;font-size:14px;color:#A9BBD6}
+.shelf-progress{height:2px;margin-top:14px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.shelf-progress i{display:block;height:100%;width:0;background:#fff;opacity:.7}
+
+/* ---------- covers (placeholder art + real image) ---------- */
+.cover{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:8px;overflow:hidden;container-type:inline-size;color:var(--fg);
+  background:
+    radial-gradient(120% 90% at 12% 0%,rgba(255,255,255,.30),transparent 55%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 10px,transparent 10px 22px),
+    linear-gradient(160deg,var(--c1),var(--c2))}
+.cover::before{content:"";position:absolute;inset:-24px;background:var(--img,none) center/cover;filter:blur(22px) saturate(1.3);opacity:0;transition:opacity .35s}
+.cover.has-img::before{opacity:.9}
+.cover-ph{position:absolute;inset:0;display:flex;flex-direction:column;padding:7cqw 8cqw;transition:opacity .35s}
+.cover.has-img .cover-ph{opacity:0}
+.cover-top{font-family:var(--head);font-weight:600;font-size:5cqw;letter-spacing:.18em;opacity:.8}
+.cover-icon{position:absolute;right:7cqw;top:13cqw;width:46cqw;height:46cqw}
+.cover-title{margin-top:auto;max-width:92%;font-family:var(--head);font-weight:700;font-size:11.5cqw;line-height:1.08}
+.cover-sub{margin-top:2cqw;font-size:5.6cqw;font-weight:500;opacity:.92}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
+.cover-img.loaded{opacity:1}
+
+/* ---------- game grid ---------- */
+.section{padding-top:56px}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:20px}
+.section-head h2{margin:0;font-family:var(--head);font-weight:600;font-size:28px;color:var(--navy)}
+.section-head p{margin:0;color:var(--muted);font-size:15px}
+.empty{margin:0 0 24px;padding:32px;background:#fff;border-radius:16px;text-align:center;color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,42%),1fr));gap:28px 24px}
+.card{position:relative;display:flex;flex-direction:column;padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;text-align:left;cursor:pointer;
+  box-shadow:0 2px 8px rgba(14,42,82,.06);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{box-shadow:0 22px 44px rgba(14,42,82,.2)}
+.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.js-reveal .card:not(.in){opacity:0}
+.card.in{animation:rise .7s cubic-bezier(.2,.8,.2,1) var(--delay,0s) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.98)}}
+.card-cover{position:relative;display:block}
+.card-cover .cover{border-radius:0}
+.card-cover .cover-img{transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .cover-img{transform:scale(1.05)}
+.card-shine{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.45),transparent 48%);mix-blend-mode:soft-light}
+.card:hover .card-shine{opacity:1}
+.card-play{position:absolute;right:14px;bottom:14px;width:48px;height:48px;border-radius:999px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:transform .25s,background .25s}
+.card:hover .card-play{transform:scale(1.1);background:var(--blue)}
+.card:hover .card-play path{fill:#fff}
+.card-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border-top:4px solid var(--c1)}
+.card-title{font-family:var(--head);font-weight:600;font-size:19px;line-height:1.3;color:var(--navy)}
+.card-meta{font-size:15px;color:var(--muted)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:#1A56C4;background:#E8F0FE;border-radius:999px;padding:4px 12px}
+.cta{font-size:15px;font-weight:600;color:var(--blue)}
+
+/* ---------- game (clip) view ---------- */
+.game-band{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:#fff;padding:18px 0 110px}
+.game-band .wrap{max-width:1040px}
+.game-amb{position:absolute;inset:-25%;z-index:-1;background-size:cover;background-position:center;filter:blur(64px) saturate(1.5);opacity:.85}
+.game-band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,42,82,.5),rgba(14,42,82,.88))}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.back:hover{color:#BFD6FF}
+.back kbd{margin-left:6px;font-weight:500}
+.game-head{display:flex;align-items:center;gap:24px;margin:14px 0 0;max-width:1040px}
+.game-cover{flex:none;width:160px}
+.game-cover .cover{border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.game-head h1{margin:0;font-family:var(--head);font-weight:700;font-size:clamp(30px,4.4vw,48px);line-height:1.15;outline:none}
+.game-sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;color:#D4E0F2;font-size:15px}
+.game-sub .tag{background:rgba(255,255,255,.16);color:#fff}
+.game{max-width:1040px;margin-top:-84px;padding-bottom:56px;position:relative}
+.player{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0B1730;box-shadow:0 30px 60px rgba(8,20,45,.3)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:#fff;
+  background:linear-gradient(rgba(8,18,38,.7),rgba(8,18,38,.84)),var(--img,none) center/cover,linear-gradient(160deg,var(--c1),var(--c2))}
+.player-ph .big-play{flex:none;position:relative;width:96px;height:96px;border-radius:999px;border:0;background:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.35);cursor:pointer}
+.player-ph .big-play::before{content:"";position:absolute;inset:-10px;border-radius:999px;border:2px solid rgba(255,255,255,.5);animation:ring 2.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.player-ph b{font-family:var(--head);font-weight:600;font-size:22px}
+.player-ph span{font-size:15px;color:#B8C6DD}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.stat{background:#fff;border-radius:14px;padding:14px 20px;border-left:4px solid var(--c1)}
+.stat span{display:block;font-size:14px;color:var(--muted)}
+.stat b{display:block;font-family:var(--head);font-weight:600;font-size:22px;color:var(--navy)}
+.desc{margin:18px 0 0;font-size:17px;line-height:1.75;color:#2B3954}
+.more-title{margin:40px 0 16px;font-family:var(--head);font-weight:600;font-size:22px;color:var(--navy)}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
+.more button{display:flex;flex-direction:column;gap:8px;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:12px}
+.more button .cover{border-radius:12px;transition:transform .25s,box-shadow .25s}
+.more button:hover .cover{transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 12px 24px rgba(14,42,82,.2)}
+.more button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.more button span.t{font-weight:600;font-size:15px;color:var(--navy);line-height:1.35}
+
+/* flying cover (pull-out transition) */
+.flyer{position:fixed;z-index:9999;pointer-events:none}
+.flyer .cover{width:100%;height:100%;aspect-ratio:auto;border-radius:6px;box-shadow:0 30px 60px rgba(2,10,24,.45)}
+.flyer .cover-img{object-fit:cover}
+
+.site-footer{margin-top:24px;border-top:1px solid var(--line)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-top:24px;padding-bottom:32px;font-size:14px;color:var(--muted)}
+
+@media (hover:none){
+  .box.is-center:not(.flipped) .front-actions{opacity:1;pointer-events:auto;justify-content:flex-end;padding-bottom:10px;
+    background:linear-gradient(transparent 50%,rgba(6,16,34,.6))}
+  .search kbd,.key-hint{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .hero-box{padding:28px 20px 22px;border-radius:20px}
+  .hero h1{font-size:26px}
+  .hero .lead{font-size:17px}
+  .chip{min-height:40px;padding:0 14px;font-size:14px}
+  .shelf-plank{left:-20px;right:-20px}
+  .bar-arrows{order:1}
+  .bar-now{order:2;flex:1 1 calc(100% - 120px)}
+  .bar-btn{order:3;flex:0 0 auto}
+  .bar-btn.primary{flex:1 1 auto}
+  .st sup{display:none}
+  .search kbd,.key-hint{display:none}
+  .search{max-width:none}
+  .card-body{padding:12px 12px 14px}
+  .card-title{font-size:16px}
+  .card-meta{font-size:13px}
+  .cta{display:none}
+  .card-play{width:40px;height:40px;right:10px;bottom:10px}
+  .game-band{padding-bottom:96px}
+  .game-head{gap:16px}
+  .game-cover{width:96px}
+  .game{margin-top:-70px}
+  .player-ph{padding:12px;gap:8px}
+  .player-ph .big-play{width:60px;height:60px}
+  .player-ph .big-play svg{width:24px;height:24px}
+  .player-ph b{font-size:17px}
+  .player-ph span{font-size:13px}
+  .stats{gap:10px}
+  .stat{padding:12px 14px}
+  .stat b{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card,.cover-img,.more button .cover,.box-in,.amb{transition:none}
+  .card.in{animation:none}
+  .player-ph .big-play::before{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" data-home>
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="4" y="4" width="36" height="36" rx="9" stroke="#0E2A52" stroke-width="3"/><circle cx="14.5" cy="14.5" r="2.8" fill="#0E2A52"/><circle cx="29.5" cy="14.5" r="2.8" fill="#0E2A52"/><circle cx="22" cy="22" r="2.8" fill="#1F6FEB"/><circle cx="14.5" cy="29.5" r="2.8" fill="#0E2A52"/><circle cx="29.5" cy="29.5" r="2.8" fill="#0E2A52"/></svg>
+      <span><b>BoardLearn</b><small>เล่นเป็น เรียนรู้ได้</small></span>
+    </a>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <a href="#top" data-home aria-current="page">หน้าแรก</a>
+      <a href="#games" data-home>เกมทั้งหมด</a>
+      <a href="#about" data-home>เกี่ยวกับเรา</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HOME ===================== -->
+<main id="view-home">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-box">
+      <div class="ambient" aria-hidden="true"><div class="amb" id="amb-a"></div><div class="amb" id="amb-b"></div></div>
+      <h1 id="hero-title">รวมคลิปสอนเล่นบอร์ดเกม</h1>
+      <p class="lead">ลากชั้นเพื่อเลือกเกม กดที่ปกเพื่อดูวิธีเล่น</p>
+      <div class="finder">
+      <div class="search" role="search">
+        <label for="q" class="sr-only">ค้นหาเกม</label>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#55627A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="ค้นหาชื่อเกม เช่น Bandido หรือ แมลงสาบ" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" id="q-btn" aria-label="ค้นหา"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="เลือกหมวดหมู่"></div>
+      </div>
+
+      <div class="shelf" aria-label="ชั้นเกม">
+        <p class="shelf-label">[ ชั้นเกมทั้งหมด ]</p>
+        <div class="shelf-titles" id="shelf-titles" aria-hidden="true"></div>
+        <div class="shelf-stage" id="shelf">
+          <div class="shelf-empty" id="shelf-empty" hidden>ไม่พบเกมที่ตรงกับคำค้น</div>
+          <div class="shelf-plank" aria-hidden="true"></div>
+        </div>
+        <div class="shelf-bar">
+          <div class="bar-arrows">
+            <button class="bar-arrow" id="prev" type="button" aria-label="เกมก่อนหน้า"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+            <button class="bar-arrow" id="next" type="button" aria-label="เกมถัดไป"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button>
+          </div>
+          <div class="bar-now" aria-live="polite"><span id="bar-title">&nbsp;</span><small id="bar-meta">&nbsp;</small></div>
+          <button class="bar-btn" id="bar-info" type="button">รายละเอียด [+]</button>
+          <button class="bar-btn primary" id="bar-play" type="button">ดูคลิปสอนเล่น [▸]</button>
+        </div>
+        <div class="shelf-progress" aria-hidden="true"><i id="auto-bar"></i></div>
+        <p class="shelf-hint"><span>ลากหรือปัดชั้นเพื่อไล่ดูเกม</span><span class="key-hint"><kbd>←</kbd> <kbd>→</kbd> เลื่อนชั้น · <kbd>/</kbd> ค้นหา</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="games" aria-labelledby="games-title">
+    <div class="section-head">
+      <h2 id="games-title">เกมทั้งหมด</h2>
+      <p id="count"></p>
+    </div>
+    <p class="empty" id="grid-empty" hidden>ไม่พบเกมที่ตรงกับคำค้น ลองพิมพ์ชื่อเกมใหม่ หรือเลือกหมวด "ทั้งหมด"</p>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<!-- ===================== GAME / CLIP PAGE ===================== -->
+<main id="view-game" hidden>
+  <section class="game-band">
+    <div class="game-amb" id="g-amb" aria-hidden="true"></div>
+    <div class="wrap">
+      <button class="back" id="back" type="button"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>กลับไปหน้าแรก<kbd class="key-hint" aria-hidden="true">Esc</kbd></button>
+      <div class="game-head">
+        <div class="game-cover" id="g-cover"></div>
+        <div>
+          <h1 id="g-title" tabindex="-1"></h1>
+          <div class="game-sub"><span class="tag" id="g-tag"></span><span id="g-meta"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap game" id="g-body">
+    <div class="player" id="g-player"></div>
+    <div class="stats">
+      <div class="stat"><span>ผู้เล่น</span><b id="g-players"></b></div>
+      <div class="stat"><span>เวลาเล่น</span><b id="g-time"></b></div>
+      <div class="stat"><span>อายุ</span><b id="g-age"></b></div>
+    </div>
+    <p class="desc" id="g-desc"></p>
+    <h2 class="more-title">เกมอื่น ๆ</h2>
+    <div class="more" id="g-more"></div>
+  </div>
+</main>
+
+<footer class="site-footer" id="about">
+  <div class="wrap"><span>BoardLearn · รวมคลิปสอนเล่นบอร์ดเกม</span><span>[ช่องทางติดต่อ]</span></div>
+</footer>
+
+<script>
+/* =========================================================
+   ข้อมูลเกม — แก้ตรงนี้ที่เดียว
+   cover:   ไฟล์รูปปกในโฟลเดอร์ covers/ (เว้นว่างได้ เว็บจะลองหา covers/<id>.webp .jpg .png เอง)
+   ar:      สัดส่วนรูปปก กว้าง ÷ สูง (กล่องบนชั้นจะมีรูปทรงตามนี้)
+   size:    ความสูงกล่องเมื่อเทียบกับกล่องใหญ่สุด (0.8–1)
+   youtube: ลิงก์คลิป YouTube เช่น 'https://youtu.be/xxxxxxxxxxx'
+   c1, c2:  สีสันกล่อง (ดึงมาจากสีของปกจริง)  fg = สีตัวหนังสือบนสัน
+   ========================================================= */
+const GAMES = [
+  { id:'lift-it', title:'Lift it!', alt:'ลิฟต์อิท ยก เครน lift it party', tag:'ปาร์ตี้ · ใช้มือ',
+    players:'1–8 คน', time:'30 นาที', age:'8+', icon:'lift',
+    cover:'covers/lift-it.webp', ar:0.894, size:1, c1:'#DE1723', c2:'#751218', fg:'#FFFFFF', youtube:'',
+    desc:'ยกบล็อกด้วยเครนจิ๋ว บางตาต้องคาดเครนไว้ที่หัว แล้วสร้างให้ตรงแบบบนการ์ดก่อนหมดเวลา ดูแล้วฮาทั้งคนเล่นและคนดู' },
+  { id:'dobble-animals', title:'Dobble: Animals', alt:'ด็อบเบิล สัตว์ spot it', tag:'ความไว · สายตา',
+    players:'2–8 คน', time:'15 นาที', age:'6+', icon:'paw',
+    cover:'covers/dobble-animals.webp', ar:1, size:0.86, c1:'#D9ED4F', c2:'#879717', fg:'#0E2A52', youtube:'',
+    desc:'หาสัตว์ที่ตรงกันระหว่างการ์ดสองใบให้เจอก่อนเพื่อน การ์ดทุกคู่มีสัตว์ตรงกันแค่ตัวเดียว ทุกคนเล่นพร้อมกัน ไม่ต้องรอตา' },
+  { id:'kakerlaken-poker', title:'Kakerlaken Poker', alt:'แมลงสาบ โป๊กเกอร์ cockroach poker', tag:'บลัฟ · อ่านใจ',
+    players:'2–6 คน', time:'20 นาที', age:'8+', icon:'bug',
+    cover:'covers/kakerlaken-poker.webp', ar:0.962, size:0.92, c1:'#EA420A', c2:'#7B270B', fg:'#FFFFFF', youtube:'',
+    desc:'ส่งการ์ดคว่ำให้เพื่อนแล้วบอกว่าเป็นสัตว์อะไร จะพูดจริงหรือโกหกก็ได้ ผู้รับต้องเดาว่าจริงไหม ใครเก็บสัตว์ชนิดเดียวกันครบ 4 ใบเป็นคนแพ้' },
+  { id:'cahoots', title:'Cahoots', alt:'คาฮูทส์ ร่วมมือ', tag:'ร่วมมือ · สื่อสาร',
+    players:'2–4 คน', time:'20 นาที', age:'10+', icon:'cards',
+    cover:'covers/cahoots.webp', ar:1.228, size:0.84, c1:'#0088A3', c2:'#024958', fg:'#FFFFFF', youtube:'',
+    desc:'ช่วยกันวางการ์ดตามสีหรือตัวเลขให้ครบเป้าหมาย โดยห้ามบอกตรง ๆ ว่าในมือมีการ์ดอะไร ต้องใบ้กันแบบอ้อม ๆ' },
+  { id:'bandido', title:'Bandido', alt:'แบนดิโด อุโมงค์ นักโทษ', tag:'ร่วมมือ · วางแผน',
+    players:'1–4 คน', time:'15 นาที', age:'6+', icon:'tunnel',
+    cover:'covers/bandido.webp', ar:0.594, size:0.9, c1:'#FFE03D', c2:'#AA8F04', fg:'#0E2A52', youtube:'',
+    desc:'นักโทษกำลังขุดอุโมงค์หนี ช่วยกันวางการ์ดปิดทางออกทุกทางให้ได้ก่อนการ์ดหมด ทั้งทีมชนะหรือแพ้ด้วยกัน เล่นคนเดียวก็ได้' },
+  { id:'barbecubes-veggie', title:'Barbecubes Veggie', alt:'บาร์บีคิวบ์ ผัก ย่าง ปิ้ง', tag:'ปาร์ตี้ · ใช้มือ',
+    players:'2–6 คน', time:'3–15 นาที', age:'8+', icon:'grill',
+    cover:'covers/barbecubes-veggie.webp', ar:1.503, size:0.8, c1:'#5DA34A', c2:'#2C5E22', fg:'#FFFFFF', youtube:'',
+    desc:'ใช้ที่คีบวางผักชิ้นเล็กลงบนตะแกรงตามการ์ด ทำของร่วงเมื่อไหร่ต้องรับการ์ดไว้ ใครได้ครบ 3 ใบตกรอบ ยิ่งตะแกรงเต็มยิ่งลุ้น' }
+];
+const CATEGORIES = ['ทั้งหมด', 'ปาร์ตี้', 'ร่วมมือ', 'ใช้มือ', 'บลัฟ', 'ความไว'];
+const AUTOPLAY_MS = 6000;   // เลื่อนชั้นเองทุก 6 วินาที จนกว่าจะมีคนแตะ (ใส่ 0 เพื่อปิด)
+
+const ICONS = {
+  lift:'<path d="M12 14H84M20 14V6M48 14v22"/><rect x="36" y="36" width="24" height="16" rx="3"/><rect x="20" y="64" width="26" height="18" rx="3"/><rect x="50" y="64" width="26" height="18" rx="3"/>',
+  paw:'<ellipse cx="48" cy="62" rx="17" ry="14"/><circle cx="24" cy="40" r="7"/><circle cx="38" cy="25" r="7"/><circle cx="58" cy="25" r="7"/><circle cx="72" cy="40" r="7"/>',
+  bug:'<ellipse cx="48" cy="56" rx="15" ry="23"/><circle cx="48" cy="26" r="7"/><path d="M45 20 36 8M51 20l9-12M48 34v44M33 46l-15-6M33 57H16M33 68l-15 8M63 46l15-6M63 57h17M63 68l15 8"/>',
+  cards:'<rect x="16" y="22" width="34" height="48" rx="5" transform="rotate(-10 33 46)"/><rect x="46" y="24" width="34" height="48" rx="5" transform="rotate(9 63 48)"/><circle cx="63" cy="48" r="7"/>',
+  tunnel:'<path d="M10 48h20V24h28v24h12M30 48v24h28V60M78 36v24"/><circle cx="18" cy="48" r="4" fill="currentColor"/>',
+  grill:'<path d="M18 46h60a30 24 0 0 1-60 0Z"/><path d="M30 66l-6 18M66 66l6 18M22 38h52"/><circle cx="36" cy="29" r="6"/><rect x="48" y="23" width="20" height="10" rx="5"/>'
+};
+const DICE = '<rect x="4" y="4" width="36" height="36" rx="9" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="14.5" cy="14.5" r="3" fill="currentColor"/><circle cx="29.5" cy="14.5" r="3" fill="currentColor"/><circle cx="22" cy="22" r="3" fill="currentColor"/><circle cx="14.5" cy="29.5" r="3" fill="currentColor"/><circle cx="29.5" cy="29.5" r="3" fill="currentColor"/>';
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const byId = (id) => GAMES.find((g) => g.id === id);
+const $ = (s) => document.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const mod = (a, m) => ((a % m) + m) % m;
+const vars = (g) => `--c1:${g.c1};--c2:${g.c2};--fg:${g.fg}`;
+
+/* ---------- covers ---------- */
+function coverHTML(g) {
+  return `<span class="cover" style="${vars(g)}">
+    <span class="cover-ph" aria-hidden="true">
+      <span class="cover-top">BOARD GAME</span>
+      <svg class="cover-icon" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">${ICONS[g.icon]}</svg>
+      <span class="cover-title">${g.title}</span>
+      <span class="cover-sub">${g.tag}</span>
+    </span>
+    <img class="cover-img" alt="" data-game="${g.id}" draggable="false">
+  </span>`;
+}
+function spineHTML(g) {
+  return `<span class="spine" aria-hidden="true">
+    <svg viewBox="0 0 96 96" style="width:calc(var(--d) * .48);height:calc(var(--d) * .48)" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${ICONS[g.icon]}</svg>
+    <span class="spine-title">${g.title}</span>
+    <svg viewBox="0 0 44 44" style="width:calc(var(--d) * .36);height:calc(var(--d) * .36);opacity:.85">${DICE}</svg>
+  </span>`;
+}
+function backHTML(g) {
+  return `<div class="back-in">
+    <span class="back-label">[ หลังกล่อง ]</span>
+    <b class="back-title">${g.title}</b>
+    <span class="back-meta">${g.players} · ${g.time} · อายุ ${g.age}</span>
+    <p class="back-desc">${g.desc}</p>
+    <span class="pill" data-act="play">+ ดูคลิป<span class="long">สอนเล่น</span> +</span>
+  </div>`;
+}
+// Real cover: g.cover, then covers/<id>.webp|jpg|jpeg|png|avif|jfif. Falls back to the placeholder art.
+const coverFound = {};
+function markCover(img, src) {
+  img.classList.add('loaded');
+  const c = img.closest('.cover');
+  if (c) { c.classList.add('has-img'); c.style.setProperty('--img', `url("${src}")`); }
+}
+function hydrateCovers(root) {
+  root.querySelectorAll('img.cover-img:not([data-ready])').forEach((img) => {
+    img.dataset.ready = '1';
+    const g = byId(img.dataset.game);
+    if (coverFound[g.id] === null) { img.remove(); return; }
+    const auto = ['.webp', '.jpg', '.jpeg', '.png', '.avif', '.jfif'].map((e) => `covers/${g.id}${e}`);
+    const srcs = coverFound[g.id] ? [coverFound[g.id]] : [...new Set([g.cover, ...auto].filter(Boolean))];
+    let k = 0;
+    img.onload = () => {
+      const first = !coverFound[g.id];
+      coverFound[g.id] = img.src;
+      markCover(img, img.src);
+      if (first) onCoverFound(g.id);
+    };
+    img.onerror = () => { k++; if (k < srcs.length) img.src = srcs[k]; else { coverFound[g.id] = null; img.remove(); } };
+    img.src = srcs[0];
+  });
+}
+function onCoverFound(id) {
+  if (n && gameAt(Math.round(target)).id === id) updateAmbient();
+  if (!viewGame.hidden && currentGame && currentGame.id === id) setGameAmbient(currentGame);
+}
+
+/* ---------- search + categories ---------- */
+let list = GAMES.slice(), category = 'ทั้งหมด';
+const chipsEl = $('#chips');
+chipsEl.innerHTML = CATEGORIES.map((c) => `<button class="chip" type="button" aria-pressed="${c === category}">${c}</button>`).join('');
+chipsEl.addEventListener('click', (e) => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  category = b.textContent;
+  chipsEl.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  stopAuto();
+  applyFilters();
+});
+function applyFilters() {
+  const keep = n ? gameAt(Math.round(target)).id : null;
+  const q = $('#q').value.trim().toLowerCase();
+  list = GAMES.filter((g) => (!q || g.title.toLowerCase().includes(q) || g.alt.toLowerCase().includes(q))
+    && (category === 'ทั้งหมด' || g.tag.includes(category)));
+  resetShelf(keep);
+  buildGrid();
+}
+$('#q').addEventListener('input', () => { stopAuto(); applyFilters(); });
+$('#q-btn').addEventListener('click', () => { applyFilters(); document.getElementById('games').scrollIntoView(); });
+
+/* =========================================================
+   ชั้นเกม — กล่องรูปทรงตามปกจริงเรียงโชว์สัน ลากเพื่อเลื่อน
+   เกมตรงกลางหมุนออกมาโชว์ปก, กด "รายละเอียด" เพื่อพลิกดูหลังกล่อง
+   ========================================================= */
+const stage = $('#shelf'), titlesEl = $('#shelf-titles');
+let BH = 240, GAP = 6, SLOT = 480, phone = false;
+let pos = 0, target = 0, raf = 0, n = 0, loop = true, flippedV = null, lastCenter = null;
+const boxes = new Map();   // virtual index -> { el, v, h, hT }
+const titleEls = new Map();
+const gameAt = (v) => list[mod(v, n)];
+function dims(g) {
+  const H = Math.round(BH * (phone ? 1 : g.size));
+  const W = Math.round(H * (g.ar || 1));
+  const D = Math.max(28, Math.round(H * 0.24));
+  return { W, H, D };
+}
+
+function measureShelf(rebuild) {
+  const SW = stage.clientWidth || 900;
+  phone = SW < 560;
+  BH = Math.round(phone ? clamp(SW * 0.5, 130, 210) : clamp(SW * 0.22, 170, 248));
+  GAP = Math.max(4, Math.round(BH * 0.03));
+  SLOT = Math.round(phone ? SW * 1.05 : Math.min(SW * 0.5, 540));
+  stage.style.setProperty('--bh', BH + 'px');
+  if (rebuild !== false) resetShelf(n ? gameAt(Math.round(target)).id : null, true);
+}
+
+function resetShelf(keepId, quiet) {
+  boxes.forEach((it) => it.el.remove()); boxes.clear();
+  titleEls.forEach((el) => el.remove()); titleEls.clear();
+  n = list.length;
+  loop = n >= 4;
+  const k = keepId ? list.findIndex((g) => g.id === keepId) : -1;
+  target = k >= 0 ? k : Math.min(2, Math.max(0, n - 1));
+  pos = target;
+  flippedV = null; lastCenter = null;
+  $('#shelf-empty').hidden = n > 0;
+  render();
+  kick();
+}
+
+function makeBox(v) {
+  const g = gameAt(v), { W, H, D } = dims(g);
+  const el = document.createElement('div');
+  el.className = 'box';
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-label', `${g.title} — กดเพื่อดูคลิปสอนเล่น`);
+  el.style.cssText = `${vars(g)};--w:${W}px;--h:${H}px;--d:${D}px`;
+  el.innerHTML = `<div class="box-in">
+      <div class="face face-front">${coverHTML(g)}
+        <span class="front-actions" aria-hidden="true"><span class="pill" data-act="play">+ ดูคลิป<span class="long">สอนเล่น</span> +</span><span class="pill" data-act="info">+ รายละเอียด +</span></span>
+      </div>
+      <div class="face face-back">${backHTML(g)}</div>
+      <div class="face face-left">${spineHTML(g)}</div>
+      <div class="face face-right">${spineHTML(g)}</div>
+      <div class="face face-top"></div>
+      <div class="face face-floor"></div>
+    </div>`;
+  hydrateCovers(el);
+  const it = { el, v, h: 0, hT: 0, W, H, D };
+  el._it = it;
+  el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { it.hT = 1; kick(); } });
+  el.addEventListener('pointerleave', () => { it.hT = 0; kick(); });
+  stage.appendChild(el);
+  return it;
+}
+
+function render() {
+  if (!n) { updateBar(); return; }
+  const SW = stage.clientWidth || 900;
+  const minD = Math.max(28, Math.round(BH * 0.8 * 0.24));
+  const R = Math.ceil(SW / 2 / (minD + GAP)) + 2;
+  const c = Math.floor(pos), frac = pos - c;
+  let a = Math.round(pos) - R, b = Math.round(pos) + R;
+  if (!loop) { a = Math.max(0, a); b = Math.min(n - 1, b); }
+  const lo = Math.min(a, c), hi = Math.max(b, c + 1), geo = {}, X = {};
+  for (let v = lo; v <= hi; v++) {
+    const { W, D } = dims(gameAt(v));
+    const d = v - pos, ad = Math.abs(d);
+    let o = Math.max(0, 1 - ad); o = o * o * (3 - 2 * o);
+    const ry = Math.sign(d) * 90 * (1 - o), rad = ry * Math.PI / 180;
+    geo[v] = { ad, o, ry, w: W * Math.cos(rad) + D * Math.abs(Math.sin(rad)), W };
+  }
+  X[c] = 0;
+  for (let v = c + 1; v <= hi; v++) X[v] = X[v - 1] + geo[v - 1].w / 2 + GAP + geo[v].w / 2;
+  for (let v = c - 1; v >= lo; v--) X[v] = X[v + 1] - geo[v + 1].w / 2 - GAP - geo[v].w / 2;
+  const off = X[c] + (X[c + 1] - X[c]) * frac;
+  const cv = Math.round(target);
+
+  for (const [v, it] of boxes) if (v < a || v > b) { it.el.remove(); boxes.delete(v); }
+  for (let v = a; v <= b; v++) {
+    let it = boxes.get(v);
+    if (!it) { it = makeBox(v); boxes.set(v, it); }
+    const g = geo[v];
+    const lift = it.h * Math.max(8, it.H * 0.05) * (1 - g.o);
+    it.el.style.transform = `translate3d(${(X[v] - off).toFixed(1)}px, ${(-lift).toFixed(1)}px, ${(g.o * g.W * 0.1).toFixed(1)}px) rotateY(${g.ry.toFixed(2)}deg)`;
+    it.el.style.zIndex = String(500 - Math.round(g.ad * 10));
+    const isC = v === cv;
+    it.el.classList.toggle('is-center', isC);
+    it.el.classList.toggle('flipped', isC && flippedV === v);
+    it.el.tabIndex = isC ? 0 : -1;
+  }
+
+  // title strip above the shelf
+  let ta = Math.round(pos) - 3, tb = Math.round(pos) + 3;
+  if (!loop) { ta = Math.max(0, ta); tb = Math.min(n - 1, tb); }
+  for (const [v, el] of titleEls) if (v < ta || v > tb) { el.remove(); titleEls.delete(v); }
+  for (let v = ta; v <= tb; v++) {
+    let el = titleEls.get(v);
+    if (!el) {
+      const g = gameAt(v);
+      el = document.createElement('span');
+      el.className = 'st';
+      el.innerHTML = `${g.title}<sup>(${g.tag})</sup>`;
+      titlesEl.appendChild(el); titleEls.set(v, el);
+    }
+    const d = v - pos;
+    el.style.transform = `translateX(calc(-50% + ${(d * SLOT).toFixed(1)}px))`;
+    el.style.opacity = String(1 - Math.min(Math.abs(d), 1) * 0.68);
+  }
+  updateBar();
+}
+
+function updateBar() {
+  const cv = Math.round(target);
+  if (cv === lastCenter) return;
+  lastCenter = cv;
+  const g = n ? gameAt(cv) : null;
+  $('#bar-title').textContent = g ? `[▸] ${g.title}` : 'ไม่พบเกม';
+  $('#bar-meta').textContent = g ? `${g.players} · ${g.time} · อายุ ${g.age}` : 'ลองค้นหาด้วยคำอื่น';
+  ['#bar-play', '#bar-info'].forEach((s) => { $(s).disabled = !g; });
+  $('#prev').disabled = !n || (!loop && cv <= 0);
+  $('#next').disabled = !n || (!loop && cv >= n - 1);
+  if (flippedV !== null && flippedV !== cv) flippedV = null;
+  if (stage.contains(document.activeElement)) {
+    const it = boxes.get(cv);
+    if (it) it.el.focus({ preventScroll: true });
+  }
+  updateAmbient();
+}
+
+/* glow behind the shelf = blurred copy of the centre cover */
+const ambEls = [$('#amb-a'), $('#amb-b')];
+let ambIdx = 0, ambKey = '';
+function updateAmbient() {
+  if (!n) return;
+  const g = gameAt(Math.round(target)), src = coverFound[g.id];
+  const key = g.id + '|' + (src || '');
+  if (key === ambKey) return;
+  ambKey = key;
+  const next = ambEls[1 - ambIdx];
+  next.style.backgroundImage = src ? `url("${src}")` : `radial-gradient(60% 70% at 50% 60%, ${g.c1}, ${g.c2} 55%, transparent 80%)`;
+  next.classList.add('on');
+  ambEls[ambIdx].classList.remove('on');
+  ambIdx = 1 - ambIdx;
+}
+
+function frame() {
+  raf = 0;
+  const k = reduceMotion ? 1 : (drag && drag.moved ? 0.3 : 0.1);
+  pos += (target - pos) * k;
+  if (Math.abs(target - pos) < 0.0008) pos = target;
+  let moving = pos !== target;
+  boxes.forEach((it) => {
+    it.h += (it.hT - it.h) * (reduceMotion ? 1 : 0.2);
+    if (Math.abs(it.hT - it.h) < 0.003) it.h = it.hT; else moving = true;
+  });
+  render();
+  if (moving) kick();
+}
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+function go(v) {
+  if (!n) return;
+  target = loop ? Math.round(v) : clamp(Math.round(v), 0, n - 1);
+  flippedV = null;
+  kick();
+}
+function setFlip(v) { flippedV = v; render(); }
+
+function openCenter() {
+  if (!n) return;
+  const cv = Math.round(target), it = boxes.get(cv), g = gameAt(cv);
+  const src = it ? (flippedV === cv ? it.el.querySelector('.face-back') : it.el.querySelector('.face-front .cover')) : null;
+  openGame(g.id, src);
+}
+
+// click: side box -> bring to centre; centre box -> open clip / flip
+stage.addEventListener('click', (e) => {
+  if (suppressClick) return;
+  const el = e.target.closest('.box');
+  if (!el) return;
+  stopAuto();
+  const v = el._it.v, cv = Math.round(target);
+  if (v !== cv) { go(v); return; }
+  const act = e.target.closest('[data-act]');
+  const a = act ? act.dataset.act : null;
+  if (flippedV === v) { if (a === 'play') openCenter(); else setFlip(null); return; }
+  if (a === 'info') setFlip(v); else openCenter();
+});
+
+// drag / swipe with a little momentum
+let drag = null, suppressClick = false;
+stage.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0 || !n) return;
+  stopAuto();
+  drag = { x: e.clientX, start: target, moved: false, id: e.pointerId, hist: [[performance.now(), e.clientX]] };
+});
+window.addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x;
+  if (!drag.moved && Math.abs(dx) > 6) {
+    drag.moved = true;
+    flippedV = null;
+    stage.classList.add('dragging');
+    try { stage.setPointerCapture(drag.id); } catch (err) {}
+  }
+  if (!drag.moved) return;
+  const step = Math.max(28, BH * 0.24) + GAP;
+  let t = drag.start - dx / step;
+  if (!loop) t = clamp(t, -0.4, n - 1 + 0.4);
+  target = t;
+  drag.hist.push([performance.now(), e.clientX]);
+  if (drag.hist.length > 6) drag.hist.shift();
+  kick();
+});
+function endDrag() {
+  if (!drag) return;
+  if (drag.moved) {
+    const h = drag.hist, f = h[0], l = h[h.length - 1], dt = Math.max(1, l[0] - f[0]);
+    const step = Math.max(28, BH * 0.24) + GAP;
+    const flick = -((l[1] - f[1]) / dt) / step * 160;
+    suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
+    drag = null;
+    stage.classList.remove('dragging');
+    go(target + clamp(flick, -6, 6));
+  } else drag = null;
+}
+window.addEventListener('pointerup', endDrag);
+window.addEventListener('pointercancel', endDrag);
+
+// horizontal trackpad / shift + wheel
+let wheelT = 0;
+stage.addEventListener('wheel', (e) => {
+  const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+  if (!dx || !n) return;
+  e.preventDefault();
+  stopAuto();
+  target += dx / (Math.max(28, BH * 0.24) + GAP) * 0.6;
+  if (!loop) target = clamp(target, 0, n - 1);
+  flippedV = null;
+  kick();
+  clearTimeout(wheelT);
+  wheelT = setTimeout(() => go(target), 140);
+}, { passive: false });
+
+stage.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); stopAuto(); go(Math.round(target) - 1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); stopAuto(); go(Math.round(target) + 1); }
+  else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('box')) { e.preventDefault(); openCenter(); }
+});
+
+$('#prev').addEventListener('click', () => { stopAuto(); go(Math.round(target) - 1); });
+$('#next').addEventListener('click', () => { stopAuto(); go(Math.round(target) + 1); });
+$('#bar-play').addEventListener('click', () => { stopAuto(); openCenter(); });
+$('#bar-info').addEventListener('click', () => { stopAuto(); const cv = Math.round(target); setFlip(flippedV === cv ? null : cv); });
+let resizeT = 0;
+window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => measureShelf(), 120); });
+
+/* ---------- autoplay: the shelf turns by itself until someone touches it ---------- */
+let autoOn = AUTOPLAY_MS > 0 && !reduceMotion, autoStart = 0, autoRaf = 0, shelfHover = false;
+stage.addEventListener('pointerenter', () => { shelfHover = true; });
+stage.addEventListener('pointerleave', () => { shelfHover = false; });
+function stopAuto() { autoOn = false; $('#auto-bar').style.width = '0'; $('.shelf-progress').style.visibility = 'hidden'; }
+function autoTick(t) {
+  autoRaf = requestAnimationFrame(autoTick);
+  if (!autoOn) { cancelAnimationFrame(autoRaf); return; }
+  const r = stage.getBoundingClientRect();
+  const paused = shelfHover || document.hidden || !viewGame.hidden || r.bottom < 0 || r.top > innerHeight || flippedV !== null;
+  if (!autoStart || paused) { autoStart = t; return; }
+  const p = (t - autoStart) / AUTOPLAY_MS;
+  $('#auto-bar').style.width = Math.min(100, p * 100) + '%';
+  if (p >= 1) { autoStart = t; go(Math.round(target) + 1); }
+}
+if (autoOn) autoRaf = requestAnimationFrame(autoTick); else stopAuto();
+
+/* =========================================================
+   การ์ดในหน้า "เกมทั้งหมด" — โผล่ขึ้นตอนเลื่อนถึง, เอียงตามเมาส์ + แสงสะท้อน
+   ========================================================= */
+const grid = $('#grid');
+const revealObs = ('IntersectionObserver' in window && !reduceMotion)
+  ? new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('in'); revealObs.unobserve(en.target); }
+    }), { threshold: 0.15 })
+  : null;
+if (revealObs) grid.classList.add('js-reveal');
+function buildGrid() {
+  grid.innerHTML = list.map((g, i) => `
+    <button class="card" type="button" data-id="${g.id}" aria-label="ดูคลิปสอนเล่น ${g.title}" style="${vars(g)};--delay:${(i % 3) * 0.09}s">
+      <span class="card-cover">${coverHTML(g)}<span class="card-shine"></span>
+        <span class="card-play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="#0E2A52"/></svg></span>
+      </span>
+      <span class="card-body">
+        <span class="card-title">${g.title}</span>
+        <span class="card-meta">${g.players} · ${g.time} · อายุ ${g.age}</span>
+        <span class="card-foot"><span class="tag">${g.tag}</span><span class="cta">ดูคลิปสอนเล่น →</span></span>
+      </span>
+    </button>`).join('');
+  hydrateCovers(grid);
+  $('#grid-empty').hidden = list.length > 0;
+  const filtered = list.length !== GAMES.length;
+  $('#count').textContent = `${list.length} เกม${filtered ? ' (กรองอยู่)' : ''} · กดที่ปกเพื่อดูคลิปสอนเล่น`;
+  grid.querySelectorAll('.card').forEach((card) => {
+    if (revealObs) revealObs.observe(card); else card.classList.add('in');
+    card.addEventListener('click', () => openGame(card.dataset.id, card.querySelector('.cover')));
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || reduceMotion) return;
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transition = 'transform .08s linear, box-shadow .35s';
+      card.style.transform = `perspective(900px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 10).toFixed(2)}deg) translateY(-6px)`;
+      card.style.setProperty('--mx', ((px + 0.5) * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', ((py + 0.5) * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('pointerleave', () => { card.style.transition = ''; card.style.transform = ''; });
+  });
+}
+
+/* =========================================================
+   หน้าคลิป + ปกลอยออกจากชั้นไปเป็นปกของหน้าคลิป
+   ========================================================= */
+const viewHome = $('#view-home'), viewGame = $('#view-game');
+let homeScroll = 0, pushed = false, currentGame = null;
+
+function youtubeId(v) {
+  if (!v) return '';
+  const m = String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+  return m ? m[1] : (/^[\w-]{11}$/.test(v) ? v : '');
+}
+function setGameAmbient(g) {
+  const src = coverFound[g.id];
+  $('#g-amb').style.backgroundImage = src ? `url("${src}")` : `radial-gradient(60% 70% at 30% 50%, ${g.c1}, ${g.c2} 60%, transparent 85%)`;
+  const ph = $('#g-player .player-ph');
+  if (ph && src) ph.style.setProperty('--img', `url("${src}")`);
+}
+
+function showGame(g) {
+  currentGame = g;
+  viewHome.hidden = true;
+  viewGame.hidden = false;
+  document.title = `${g.title} — BoardLearn`;
+  document.querySelectorAll('.nav a').forEach((a) => a.removeAttribute('aria-current'));
+  $('#g-body').style.cssText = vars(g);
+  $('#g-cover').innerHTML = coverHTML(g);
+  $('#g-title').textContent = g.title;
+  $('#g-tag').textContent = g.tag;
+  $('#g-meta').textContent = `${g.players} · ${g.time} · อายุ ${g.age}`;
+  $('#g-players').textContent = g.players;
+  $('#g-time').textContent = g.time;
+  $('#g-age').textContent = g.age;
+  $('#g-desc').textContent = g.desc;
+  const yt = youtubeId(g.youtube);
+  $('#g-player').innerHTML = yt
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="คลิปสอนเล่น ${g.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+    : `<div class="player-ph">
+         <button class="big-play" type="button" aria-label="เล่นคลิปสอนเล่น ${g.title}"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M11 6l19 12-19 12z" fill="#0E2A52"/></svg></button>
+         <b>คลิปสอนเล่น ${g.title}</b>
+         <span>[ใส่ลิงก์คลิป YouTube ของเกมนี้]</span>
+       </div>`;
+  $('#g-more').innerHTML = GAMES.filter((o) => o.id !== g.id).map((o) =>
+    `<button type="button" data-id="${o.id}" aria-label="ดูคลิปสอนเล่น ${o.title}">${coverHTML(o)}<span class="t">${o.title}</span></button>`).join('');
+  $('#g-more').querySelectorAll('button').forEach((b) =>
+    b.addEventListener('click', () => openGame(b.dataset.id, b.querySelector('.cover'), true)));
+  hydrateCovers(viewGame);
+  setGameAmbient(g);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  $('#g-title').focus({ preventScroll: true });
+}
+
+function showHome(restore) {
+  if (!viewGame.hidden) {
+    viewGame.hidden = true;
+    viewHome.hidden = false;
+    currentGame = null;
+    $('#g-player').innerHTML = '';
+    document.title = 'BoardLearn — รวมคลิปสอนเล่นบอร์ดเกม';
+    document.querySelectorAll('.nav a').forEach((a, i) => { if (i === 0) a.setAttribute('aria-current', 'page'); });
+    flippedV = null;
+    measureShelf();
+    if (restore) window.scrollTo({ top: homeScroll, behavior: 'instant' });
+  }
+}
+
+function openGame(id, srcEl, replace) {
+  const g = byId(id);
+  if (!g) return;
+  stopAuto();
+  const from = srcEl ? srcEl.getBoundingClientRect() : null;
+  if (viewGame.hidden) homeScroll = window.scrollY;
+  showGame(g);
+  try {
+    if (replace && pushed) history.replaceState({ game: id }, '', '#/game/' + id);
+    else { history.pushState({ game: id }, '', '#/game/' + id); pushed = true; }
+  } catch (err) { pushed = false; }
+  if (from && from.width > 0 && !reduceMotion) flyCover(g, from, $('#g-cover'));
+}
+
+function flyCover(g, from, targetEl) {
+  const to = targetEl.getBoundingClientRect();
+  targetEl.style.visibility = 'hidden';
+  const fly = document.createElement('div');
+  fly.className = 'flyer';
+  fly.innerHTML = coverHTML(g);
+  document.body.appendChild(fly);
+  hydrateCovers(fly);
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const ar = from.width / from.height;
+  const mh = Math.min(vh * 0.5, 360), mw = Math.min(mh * ar, vw * 0.8);
+  const box = (l, t, w, h, r) => ({ left: l + 'px', top: t + 'px', width: w + 'px', height: h + 'px', transform: `rotate(${r}deg)` });
+  const anim = fly.animate([
+    box(from.left, from.top, from.width, from.height, 0),
+    { ...box(from.left, from.top - from.height * 0.28, from.width * 1.03, from.height * 1.03, -3), offset: 0.2 },
+    { ...box(vw / 2 - mw / 2, vh * 0.45 - mh / 2, mw, mw / ar, 0), offset: 0.58 },
+    box(to.left, to.top, to.width, to.height, 0)
+  ], { duration: 1050, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'forwards' });
+  const done = () => { targetEl.style.visibility = ''; fly.remove(); };
+  anim.onfinish = done;
+  anim.oncancel = done;
+}
+
+function goBack() {
+  if (pushed) { pushed = false; history.back(); }
+  else { showHome(true); try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {} }
+}
+$('#back').addEventListener('click', goBack);
+document.querySelectorAll('[data-home]').forEach((a) => a.addEventListener('click', () => {
+  if (!viewGame.hidden) { pushed = false; showHome(false); }
+}));
+
+// keyboard shortcuts: ← → move the shelf, / search, Esc back
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  const typing = /INPUT|TEXTAREA|SELECT/.test(tag);
+  if (!viewGame.hidden) { if (e.key === 'Escape') { e.preventDefault(); goBack(); } return; }
+  if (typing) { if (e.key === 'Escape') document.activeElement.blur(); return; }
+  if (e.key === '/') { e.preventDefault(); $('#q').focus(); return; }
+  if (stage.contains(e.target) || chipsEl.contains(e.target)) return;
+  const r = stage.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); stopAuto(); go(Math.round(target) - 1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); stopAuto(); go(Math.round(target) + 1); }
+});
+
+function route() {
+  const m = location.hash.match(/^#\/game\/([\w-]+)/);
+  if (m && byId(m[1])) showGame(byId(m[1]));
+  else if (!viewGame.hidden) showHome(true);
+}
+window.addEventListener('popstate', route);
+
+/* ---------- start: the shelf sweeps in ---------- */
+measureShelf(false);
+resetShelf(null);
+if (!reduceMotion && loop) { pos = target - 7; kick(); }
+buildGrid();
+route();
+</script>
+</body>
+</html>
